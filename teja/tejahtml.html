@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Udupi Restaurant Manager</title>
+  <link rel="stylesheet" href="restaurant.css" />
+</head>
+<body>
+    <header>
+    <h1>Udupi Restaurant</h1>
+    <p>Where Taste Meets Tradition</p>
+    <nav>
+      <button onclick="showSection('menu')">Menu</button>
+      <button onclick="showSection('cart')">Cart</button>
+      <button onclick="showSection('booking')">Table Booking</button>
+      <button onclick="showSection('queue')">Order Queue</button>
+      <button onclick="showSection('invoice')">Invoice</button>
+      <button onclick="showSection('dashboard')">Staff Dashboard</button>
+    </nav>
+  </header>
+ 
+
+  <main>
+    <section id="menu" class="section active">
+      <h2>Menu</h2>
+      <div class="filters">
+        <select id="vegFilter" onchange="filterMenu()">
+          <option value="all">All</option>
+          <option value="veg">Veg</option>
+          <option value="nonveg">Non-Veg</option>
+        </select>
+        <select id="categoryFilter" onchange="filterMenu()">
+          <option value="all">All</option>
+          <option value="starter">Starter</option>
+          <option value="main">Main</option>
+          <option value="dessert">Dessert</option>
+        </select>
+      </div>
+      <div id="menuItems" class="grid"></div>
+    </section>
+
+    <section id="cart" class="section">
+      <h2>Cart</h2>
+      <div id="cartItems"></div>
+      <p><strong>Total:</strong> ₹<span id="totalPrice">0</span></p>
+      <button onclick="placeOrder()">Place Order</button>
+    </section>
+
+    <section id="booking" class="section">
+      <h2>Table Booking</h2>
+      <form onsubmit="bookTable(event)">
+        <input type="text" placeholder="Name" required />
+        <input type="tel" placeholder="Phone" required />
+        <input type="number" placeholder="Guests" required />
+        <input type="date" required />
+        <input type="time" required />
+        <button type="submit">Book</button>
+      </form>
+      <div id="bookingList"></div>
+    </section>
+
+    <section id="invoice" class="section">
+      <h2>Invoice</h2>
+      <div id="invoiceContent"></div>
+    </section>
+
+    <section id="queue" class="section">
+      <h2>Order Queue</h2>
+      <div id="orderQueue"></div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <h2>Dashboard</h2>
+      <div id="dashboardContent"></div>
+    </section>
+  </main>
+
+  <div id="popup" class="popup"></div>
+ <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h3>About Udupi</h3>
+      <p>Serving authentic South Indian cuisine with tradition and taste. Dine-in, takeaway, and delivery options available.</p>
+    </div>
+
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p>Email: <a href="mailto:udipi@udupirestaurant.com">udipi@restaurant.com</a></p>
+      <p>Phone: +91 98765 43210</p>
+      <p>Address: NTR Circle, Madanapalli, Andhra Pradesh, India</p>
+    </div>
+
+    <div class="footer-section">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+  <a href="#" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Facebook_Logo.png" alt="Facebook" width="24" height="24" style="margin-right: 10px;">
+  </a>
+  <a href="#" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" width="24" height="24" style="margin-right: 10px;">
+  </a>
+  <a href="#" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg" alt="Twitter" width="24" height="24" style="margin-right: 10px;">
+  </a>
+</div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 Udupi Restaurant. All rights reserved.</p>
+  </div>
+</footer>
+
+  <script src="restaurant.js"></script>
+</body>
+</html>
